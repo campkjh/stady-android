@@ -13,6 +13,7 @@ import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -436,6 +437,13 @@ fun WebViewWithLoading(
                 cookieManager.setAcceptThirdPartyCookies(WebView(context), true)
 
                 WebView(context).apply {
+                    // 크기를 '부모를 꽉 채움'으로 명시한다. Compose AndroidView 는 기본이 WRAP_CONTENT 라
+                    // WebView 가 CSS 100vh/100dvh 를 0px 로 계산했다 → vh 로 높이를 잡는 화면
+                    // (모의고사 시험지 뷰어 등)이 높이 0 으로 접혀 흰 화면이 됐다.
+                    layoutParams = ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT
+                    )
                     webViewClient = object : WebViewClient() {
                         override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
                             isLoading = true
